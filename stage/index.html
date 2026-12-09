@@ -737,13 +737,13 @@
       <div class="dashboard-frame" aria-label="Illustrative CLAE Analytics dashboard preview">
         <div class="dashboard">
           <div class="dash-bar">
-            <div class="dash-title">System overview</div>
+            <div class="dash-title">Portfolio intelligence</div>
             <div class="live-badge">Real DB</div>
           </div>
 
           <div class="metric-grid">
             <div class="metric">
-              <div class="metric-label">System state</div>
+              <div class="metric-label">Portfolio state</div>
               <div class="metric-value">Active</div>
               <div class="metric-note">Telemetry current</div>
             </div>
@@ -821,7 +821,7 @@
 
         <article class="feature-card">
           <span class="feature-number">03 / Verify</span>
-          <h3>Judge the system honestly.</h3>
+          <h3>Judge results honestly.</h3>
           <p>Separate intent from fills, live outcomes from counterfactuals, and short-term noise from persistent failure modes using coverage, version identity, replay evidence, and data-quality checks.</p>
           <span class="feature-tag">Audit + outcomes</span>
         </article>
@@ -831,30 +831,30 @@
     <section class="shell section workflow" id="method">
       <div class="workflow-intro">
         <span class="eyebrow">How the analytics layer works</span>
-        <h2>Not a black box. A chain of evidence.</h2>
-        <p>Every layer answers a different question. Together they explain whether an investment process found the right opportunity, expressed it defensibly, managed its risk, and retained the move.</p>
+        <h2>From fragmented activity to decision intelligence.</h2>
+        <p>CLAE connects the full investment record, preserves what was known at each decision, and turns activity across research, portfolios, execution, and risk into evidence your team can use.</p>
       </div>
 
       <div class="workflow-list">
         <article class="workflow-step">
           <span class="step-index">01</span>
-          <div><h3>Detect</h3><p>Market and sector leadership, breadth, momentum, and candidate-level strength establish where opportunity may be developing.</p></div>
+          <div><h3>Connect</h3><p>Bring together research signals, portfolio decisions, orders, fills, positions, market data, benchmarks, and risk events.</p></div>
         </article>
         <article class="workflow-step">
           <span class="step-index">02</span>
-          <div><h3>Allocate</h3><p>Independent models, strategies, rules, and overlays retain their own evidence while participating in a unified opportunity view.</p></div>
+          <div><h3>Reconcile</h3><p>Normalize identifiers, timestamps, versions, and lifecycle events into one canonical record without erasing source context.</p></div>
         </article>
         <article class="workflow-step">
           <span class="step-index">03</span>
-          <div><h3>Execute</h3><p>VWAP, extension, spread, liquidity, and point-in-time checks distinguish a valid signal from a defensible entry.</p></div>
+          <div><h3>Measure</h3><p>Track performance, alpha, beta, exposure, participation, MFE and MAE, execution quality, and risk across portfolios and strategies.</p></div>
         </article>
         <article class="workflow-step">
           <span class="step-index">04</span>
-          <div><h3>Protect</h3><p>Position and portfolio risk rules, protective orders, market context, and bounded decision deferrals manage exposure after entry.</p></div>
+          <div><h3>Explain</h3><p>Attribute outcomes to their decisions, sources, sectors, regimes, execution paths, and position lifecycle—using point-in-time evidence.</p></div>
         </article>
         <article class="workflow-step">
           <span class="step-index">05</span>
-          <div><h3>Learn</h3><p>Canonical outcomes and prospective telemetry reveal where alpha was created, lost, missed, or simply not available.</p></div>
+          <div><h3>Improve</h3><p>Surface failure modes, data gaps, missed opportunities, and policy tradeoffs so teams can test changes and monitor what improves.</p></div>
         </article>
       </div>
     </section>
@@ -863,11 +863,11 @@
       <div class="principle-panel">
         <div class="principle-copy">
           <span class="eyebrow">Built for accountability</span>
-          <h2>Analytics should improve the system.</h2>
+          <h2>Analytics should improve the operation.</h2>
           <p>This is not a decorative reporting layer. It is an evidence surface for identifying operational failures, testing changes, separating real outcomes from reconstructions, and deciding what deserves further study.</p>
         </div>
         <div class="principle-list">
-          <div class="principle-row"><span class="check">✓</span><div><strong>Version-aware</strong><span>Engine, policy, rule stack, and build identity travel with each run.</span></div></div>
+          <div class="principle-row"><span class="check">✓</span><div><strong>Version-aware</strong><span>Strategy, policy, configuration, and build identity travel with every recorded decision.</span></div></div>
           <div class="principle-row"><span class="check">✓</span><div><strong>Source-aware</strong><span>Every selected opportunity remains attributable to its originating strategy, model, or rule.</span></div></div>
           <div class="principle-row"><span class="check">✓</span><div><strong>Coverage-aware</strong><span>Missing telemetry is reported as missing—never silently treated as zero.</span></div></div>
           <div class="principle-row"><span class="check">✓</span><div><strong>Outcome-aware</strong><span>Intent, terminal action, fill, risk path, exit, and post-exit behavior stay distinct.</span></div></div>
@@ -921,11 +921,11 @@
       const pad = { top: 16, right: 8, bottom: 18, left: 8 };
       const plotW = width - pad.left - pad.right;
       const plotH = height - pad.top - pad.bottom;
-      const system = [0, 0.6, 0.2, 1.5, 1.2, 2.3, 2.0, 3.2, 3.0, 3.4, 2.9, 4.2, 3.7, 4.5, 4.1, 5.1, 4.4, 5.6, 5.2, 6.1];
+      const portfolio = [0, 0.6, 0.2, 1.5, 1.2, 2.3, 2.0, 3.2, 3.0, 3.4, 2.9, 4.2, 3.7, 4.5, 4.1, 5.1, 4.4, 5.6, 5.2, 6.1];
       const market = [0, 0.2, 0.7, 0.5, 1.0, 1.6, 1.1, 2.0, 1.5, 2.4, 2.2, 3.0, 2.7, 3.5, 3.1, 4.0, 3.6, 4.4, 4.0, 5.1];
       const min = -0.3;
       const max = 6.6;
-      const x = index => pad.left + (index / (system.length - 1)) * plotW;
+      const x = index => pad.left + (index / (portfolio.length - 1)) * plotW;
       const y = value => pad.top + (1 - (value - min) / (max - min)) * plotH;
 
       ctx.clearRect(0, 0, width, height);
@@ -943,8 +943,8 @@
       gradient.addColorStop(0, 'rgba(20, 109, 138, 0.24)');
       gradient.addColorStop(1, 'rgba(20, 109, 138, 0.01)');
       ctx.beginPath();
-      system.forEach((value, index) => index === 0 ? ctx.moveTo(x(index), y(value)) : ctx.lineTo(x(index), y(value)));
-      ctx.lineTo(x(system.length - 1), height - pad.bottom);
+      portfolio.forEach((value, index) => index === 0 ? ctx.moveTo(x(index), y(value)) : ctx.lineTo(x(index), y(value)));
+      ctx.lineTo(x(portfolio.length - 1), height - pad.bottom);
       ctx.lineTo(x(0), height - pad.bottom);
       ctx.closePath();
       ctx.fillStyle = gradient;
@@ -961,7 +961,7 @@
       }
 
       line(market, '#f4a137', 1.6);
-      line(system, cssVar('--accent'), 2.6);
+      line(portfolio, cssVar('--accent'), 2.6);
     }
 
     themeToggle.addEventListener('click', () => {
