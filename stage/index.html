@@ -121,6 +121,7 @@
       width: 106px;
       height: auto;
       display: block;
+      filter: brightness(0.62) saturate(1.45) contrast(1.28);
     }
 
     [data-theme="dark"] .brand img {
@@ -129,9 +130,10 @@
 
     .product-mark {
       padding-left: 15px;
-      border-left: 1px solid var(--outline-strong);
-      color: var(--muted);
+      border-left: 1px solid color-mix(in srgb, var(--ink) 38%, var(--outline-strong));
+      color: var(--ink);
       font-size: 13px;
+      font-weight: 600;
       letter-spacing: 0.18rem;
       text-transform: uppercase;
     }
