@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="CLAE Stage is a read-only operating dashboard for a proprietary quantitative research and trading system." />
-  <title>CLAE Stage — System Intelligence Dashboard</title>
+  <meta name="description" content="CLAE Analytics is an evidence-first observability dashboard for trading systems." />
+  <title>CLAE Analytics — Trading System Observability</title>
 
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3" />
   <link rel="shortcut icon" href="/favicon-32.png?v=3" />
@@ -127,7 +127,7 @@
       filter: brightness(0) saturate(100%) invert(91%) sepia(14%) saturate(943%) hue-rotate(168deg) brightness(102%) contrast(101%);
     }
 
-    .stage-mark {
+    .product-mark {
       padding-left: 15px;
       border-left: 1px solid var(--outline-strong);
       color: var(--muted);
@@ -383,7 +383,7 @@
 
     .chart-head strong { font-size: 10px; letter-spacing: 0.05rem; text-transform: uppercase; }
     .chart-head span { color: var(--green); font-size: 10px; }
-    #stage-chart { width: 100%; height: 176px; display: block; }
+    #analytics-chart { width: 100%; height: 176px; display: block; }
 
     .allocation-row {
       display: grid;
@@ -660,7 +660,7 @@
       .shell { width: min(100% - 28px, 1180px); }
       .header-inner { min-height: 66px; }
       .brand img { width: 84px; }
-      .stage-mark { padding-left: 10px; font-size: 10px; letter-spacing: 0.1rem; }
+      .product-mark { padding-left: 10px; font-size: 10px; letter-spacing: 0.1rem; }
       .header-link { display: none; }
       .header-actions .button { display: none; }
       .hero { gap: 44px; padding: 70px 0 54px; }
@@ -700,7 +700,7 @@
     <div class="shell header-inner">
       <a class="brand" href="/" aria-label="CLAE home">
         <img src="/logo.svg?v=7" alt="CLAE" />
-        <span class="stage-mark">Stage</span>
+        <span class="product-mark">Analytics</span>
       </a>
 
       <div class="header-actions">
@@ -717,25 +717,25 @@
   <main>
     <section class="shell hero">
       <div class="hero-copy-block">
-        <span class="eyebrow">System intelligence, made legible</span>
-        <h1>See the system <span>think.</span></h1>
+        <span class="eyebrow">Trading analytics, made legible</span>
+        <h1>See your system <span>clearly.</span></h1>
         <p class="hero-copy">
-          CLAE Stage is the read-only operating view of a proprietary quantitative system—bringing market context, allocation decisions, execution, risk, and outcomes into one clear dashboard.
+          CLAE Analytics is an evidence-first observability dashboard that can work with any trading system—bringing market context, decisions, execution, risk, and outcomes into one clear operating view.
         </p>
 
         <div class="hero-actions">
-          <a class="button" href="https://dashboard.clae.io/" target="_blank" rel="noopener noreferrer">View Stage <span aria-hidden="true">↗</span></a>
-          <a class="button secondary" href="#capabilities">Explore the system</a>
+          <a class="button" href="https://dashboard.clae.io/" target="_blank" rel="noopener noreferrer">View analytics <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#capabilities">Explore the dashboard</a>
         </div>
 
         <div class="trust-line" aria-label="Platform characteristics">
           <span>Read-only</span>
           <span>Evidence-linked</span>
-          <span>Privately operated</span>
+          <span>System agnostic</span>
         </div>
       </div>
 
-      <div class="dashboard-frame" aria-label="Illustrative CLAE Stage dashboard preview">
+      <div class="dashboard-frame" aria-label="Illustrative CLAE Analytics dashboard preview">
         <div class="dashboard">
           <div class="dash-bar">
             <div class="dash-title">System overview</div>
@@ -770,7 +770,7 @@
               <strong>CLAE vs market · cumulative return</strong>
               <span>Alpha +0.68%</span>
             </div>
-            <canvas id="stage-chart" role="img" aria-label="Illustrative line chart comparing CLAE with a market benchmark"></canvas>
+            <canvas id="analytics-chart" role="img" aria-label="Illustrative line chart comparing a trading strategy with a market benchmark"></canvas>
           </div>
 
           <div class="allocation-row">
@@ -789,12 +789,12 @@
       </div>
     </section>
 
-    <section class="proof-strip" aria-label="CLAE Stage principles">
+    <section class="proof-strip" aria-label="CLAE Analytics principles">
       <div class="shell proof-grid">
         <div class="proof-item"><strong>Four paths</strong><span>ETF, leadership, score rank, and machine learning in one allocation view.</span></div>
         <div class="proof-item"><strong>One record</strong><span>Intent, blocker, order, fill, position path, and exit remain connected.</span></div>
         <div class="proof-item"><strong>Point in time</strong><span>Decisions are shown with the evidence that existed when they were made.</span></div>
-        <div class="proof-item"><strong>Read-only</strong><span>The dashboard explains the system. It does not provide an investment service.</span></div>
+        <div class="proof-item"><strong>System agnostic</strong><span>Connect the analytics layer to an existing trading stack without replacing its strategy.</span></div>
       </div>
     </section>
 
@@ -802,14 +802,14 @@
       <div class="section-heading">
         <span class="eyebrow">One dashboard, complete context</span>
         <h2>From market signal to measured outcome.</h2>
-        <p>Stage turns a complex trading system into a coherent operating narrative. It shows what the system saw, what it intended to do, what actually happened, and what followed.</p>
+        <p>CLAE Analytics turns complex trading activity into a coherent operating narrative. It shows what a system saw, what it intended to do, what actually happened, and what followed.</p>
       </div>
 
       <div class="feature-grid">
         <article class="feature-card">
           <span class="feature-number">01 / Observe</span>
           <h3>See participation in context.</h3>
-          <p>Compare CLAE with SPY, QQQ, MTUM, and sector ETFs while reading leadership state, exposure, allocation mix, and the market regime behind each checkpoint.</p>
+          <p>Compare strategy performance with relevant benchmarks while reading market state, exposure, allocation mix, and the operating context behind each checkpoint.</p>
           <span class="feature-tag">Market + allocation</span>
         </article>
 
@@ -831,9 +831,9 @@
 
     <section class="shell section workflow" id="method">
       <div class="workflow-intro">
-        <span class="eyebrow">How Stage reads the system</span>
+        <span class="eyebrow">How the analytics layer works</span>
         <h2>Not a black box. A chain of evidence.</h2>
-        <p>Every layer answers a different question. Together they explain whether CLAE found the right opportunity, entered it defensibly, protected it correctly, and retained the move.</p>
+        <p>Every layer answers a different question. Together they explain whether a trading system found the right opportunity, entered it defensibly, protected it correctly, and retained the move.</p>
       </div>
 
       <div class="workflow-list">
@@ -864,8 +864,8 @@
       <div class="principle-panel">
         <div class="principle-copy">
           <span class="eyebrow">Built for accountability</span>
-          <h2>The dashboard is part of the system.</h2>
-          <p>Stage is not a decorative reporting layer. It is the evidence surface CLAE uses to identify operational failures, test changes, separate real outcomes from reconstructions, and decide what deserves further study.</p>
+          <h2>Analytics should improve the system.</h2>
+          <p>This is not a decorative reporting layer. It is an evidence surface for identifying operational failures, testing changes, separating real outcomes from reconstructions, and deciding what deserves further study.</p>
         </div>
         <div class="principle-list">
           <div class="principle-row"><span class="check">✓</span><div><strong>Version-aware</strong><span>Engine, policy, rule stack, and build identity travel with each run.</span></div></div>
@@ -878,9 +878,9 @@
 
     <section class="shell closing">
       <div class="closing-inner">
-        <span class="eyebrow">CLAE Stage</span>
-        <h2>A quantitative system should be inspectable.</h2>
-        <p>Explore the read-only dashboard behind CLAE’s research, allocation, execution, risk, and audit framework.</p>
+        <span class="eyebrow">CLAE Analytics</span>
+        <h2>Every trading system should be inspectable.</h2>
+        <p>Explore a read-only analytics dashboard that connects decisions, execution, risk, telemetry, and outcomes—without replacing the underlying trading system.</p>
         <a class="button" href="https://dashboard.clae.io/" target="_blank" rel="noopener noreferrer">Open dashboard <span aria-hidden="true">↗</span></a>
       </div>
     </section>
@@ -888,14 +888,14 @@
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <div><strong>CLAE Stage</strong>© 2026 CLAE — T3 Analytix LLC</div>
-      <div class="footer-disclaimer">CLAE is a privately operated quantitative research and trading system. Stage is a read-only informational dashboard. It is not an investment adviser, broker-dealer, investment product, solicitation, or offer to buy or sell securities.</div>
+      <div><strong>CLAE Analytics</strong>© 2026 CLAE — T3 Analytix LLC</div>
+      <div class="footer-disclaimer">CLAE Analytics is an informational analytics and observability product for trading systems. It is not an investment adviser, broker-dealer, investment product, solicitation, or offer to buy or sell securities.</div>
     </div>
   </footer>
 
   <script>
     const themeToggle = document.querySelector('.theme-toggle');
-    const chart = document.getElementById('stage-chart');
+    const chart = document.getElementById('analytics-chart');
 
     function syncThemeToggle() {
       const isDark = document.documentElement.dataset.theme === 'dark';
