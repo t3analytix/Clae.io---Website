@@ -117,15 +117,12 @@
       text-decoration: none;
     }
 
-    .brand img {
-      width: 106px;
-      height: auto;
-      display: block;
-      filter: brightness(0.62) saturate(1.45) contrast(1.28);
-    }
-
-    [data-theme="dark"] .brand img {
-      filter: brightness(0) saturate(100%) invert(91%) sepia(14%) saturate(943%) hue-rotate(168deg) brightness(102%) contrast(101%);
+    .brand-name {
+      color: var(--ink);
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1;
     }
 
     .product-mark {
@@ -661,7 +658,7 @@
     @media (max-width: 760px) {
       .shell { width: min(100% - 28px, 1180px); }
       .header-inner { min-height: 66px; }
-      .brand img { width: 84px; }
+      .brand-name { font-size: 25px; }
       .product-mark { padding-left: 10px; font-size: 10px; letter-spacing: 0.1rem; }
       .header-link { display: none; }
       .header-actions .button { display: none; }
@@ -701,7 +698,7 @@
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="/" aria-label="CLAE home">
-        <img src="/logo.svg?v=7" alt="CLAE" />
+        <span class="brand-name">CLAE</span>
         <span class="product-mark">Analytics</span>
       </a>
 
