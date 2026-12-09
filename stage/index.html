@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CLAE Stage is a read-only operating dashboard for a proprietary quantitative research and trading system." />
+  <title>CLAE Stage — System Intelligence Dashboard</title>
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3" />
+  <link rel="shortcut icon" href="/favicon-32.png?v=3" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('clae-theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (_) {}
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f8ff;
+      --page-deep: #eaf2ff;
+      --surface: #ffffff;
+      --surface-soft: #f8fbff;
+      --ink: #0b1b4f;
+      --muted: #536489;
+      --quiet: #7180a0;
+      --accent: #146d8a;
+      --accent-strong: #075c78;
+      --accent-soft: #e2f3f7;
+      --green: #087a46;
+      --green-soft: #e5f6ed;
+      --orange: #b76600;
+      --orange-soft: #fff2df;
+      --red: #c52d2d;
+      --outline: #c7d8f3;
+      --outline-strong: #9dbbe5;
+      --grid: #dce8f8;
+      --shadow: 0 24px 70px rgba(11, 27, 79, 0.10);
+      --shadow-soft: 0 12px 32px rgba(11, 27, 79, 0.07);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --page: #020b2b;
+      --page-deep: #06143c;
+      --surface: #071540;
+      --surface-soft: #091a4b;
+      --ink: #e4f6ff;
+      --muted: #a8c4dc;
+      --quiet: #829fbd;
+      --accent: #7edbf7;
+      --accent-strong: #a9e5ff;
+      --accent-soft: rgba(126, 219, 247, 0.12);
+      --green: #72dea6;
+      --green-soft: rgba(67, 194, 128, 0.12);
+      --orange: #ffc26e;
+      --orange-soft: rgba(255, 170, 53, 0.12);
+      --red: #ff8585;
+      --outline: rgba(169, 229, 255, 0.26);
+      --outline-strong: rgba(169, 229, 255, 0.48);
+      --grid: rgba(169, 229, 255, 0.14);
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+      --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 9% 4%, rgba(31, 111, 139, 0.10), transparent 24rem),
+        linear-gradient(180deg, var(--page) 0%, var(--page-deep) 52%, var(--page) 100%);
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 400;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    button, a { font: inherit; }
+    a { color: inherit; }
+
+    .shell {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid color-mix(in srgb, var(--outline) 72%, transparent);
+      background: color-mix(in srgb, var(--page) 88%, transparent);
+      backdrop-filter: blur(18px);
+    }
+
+    .header-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 106px;
+      height: auto;
+      display: block;
+    }
+
+    [data-theme="dark"] .brand img {
+      filter: brightness(0) saturate(100%) invert(91%) sepia(14%) saturate(943%) hue-rotate(168deg) brightness(102%) contrast(101%);
+    }
+
+    .stage-mark {
+      padding-left: 15px;
+      border-left: 1px solid var(--outline-strong);
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.18rem;
+      text-transform: uppercase;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-link {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.08rem;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .header-link:hover,
+    .header-link:focus-visible { color: var(--accent-strong); outline: none; }
+
+    .theme-toggle {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid var(--outline);
+      border-radius: 8px;
+      color: var(--ink);
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    .theme-toggle:hover,
+    .theme-toggle:focus-visible {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      outline: none;
+    }
+
+    .theme-icon::before { content: "\263E"; font-size: 18px; }
+    [data-theme="dark"] .theme-icon::before { content: "\2600"; }
+
+    .button {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 20px;
+      border: 1px solid var(--accent-strong);
+      border-radius: 7px;
+      color: #fff;
+      background: var(--accent-strong);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08rem;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(20, 109, 138, 0.22);
+      outline: none;
+    }
+
+    .button.secondary {
+      color: var(--ink);
+      border-color: var(--outline-strong);
+      background: var(--surface);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--accent-strong);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18rem;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 0.88fr) minmax(560px, 1.12fr);
+      align-items: center;
+      gap: 64px;
+      min-height: 735px;
+      padding: 88px 0 76px;
+    }
+
+    .hero h1 {
+      margin: 24px 0 24px;
+      max-width: 650px;
+      font-size: clamp(48px, 6vw, 80px);
+      font-weight: 500;
+      line-height: 0.98;
+      letter-spacing: -0.055em;
+    }
+
+    .hero h1 span { color: var(--accent); }
+
+    .hero-copy {
+      max-width: 590px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .trust-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 38px;
+      color: var(--quiet);
+      font-size: 11px;
+      letter-spacing: 0.045rem;
+      text-transform: uppercase;
+    }
+
+    .trust-line span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .trust-line span::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 4px var(--green-soft);
+    }
+
+    .dashboard-frame {
+      position: relative;
+      padding: 14px;
+      border: 1px solid var(--outline);
+      border-radius: 18px;
+      background: color-mix(in srgb, var(--surface) 82%, transparent);
+      box-shadow: var(--shadow);
+    }
+
+    .dashboard-frame::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -28px 80px 38px -38px;
+      border-radius: 40px;
+      background: linear-gradient(135deg, rgba(20, 109, 138, 0.15), rgba(132, 187, 232, 0.04));
+      filter: blur(10px);
+    }
+
+    .dashboard {
+      overflow: hidden;
+      border: 1px solid var(--outline);
+      border-radius: 11px;
+      background: var(--surface);
+    }
+
+    .dash-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--outline);
+      background: var(--surface-soft);
+    }
+
+    .dash-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08rem;
+      text-transform: uppercase;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 8px;
+      border: 1px solid color-mix(in srgb, var(--green) 35%, transparent);
+      border-radius: 999px;
+      color: var(--green);
+      background: var(--green-soft);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.08rem;
+      text-transform: uppercase;
+    }
+
+    .live-badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--outline);
+    }
+
+    .metric {
+      min-height: 92px;
+      padding: 15px;
+      border-right: 1px solid var(--outline);
+    }
+
+    .metric:last-child { border-right: 0; }
+    .metric-label { color: var(--quiet); font-size: 9px; letter-spacing: 0.06rem; text-transform: uppercase; }
+    .metric-value { margin-top: 10px; font-size: 22px; font-weight: 600; letter-spacing: -0.04em; }
+    .metric-note { margin-top: 4px; color: var(--green); font-size: 9px; }
+
+    .chart-panel { padding: 17px 18px 12px; }
+
+    .chart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+
+    .chart-head strong { font-size: 10px; letter-spacing: 0.05rem; text-transform: uppercase; }
+    .chart-head span { color: var(--green); font-size: 10px; }
+    #stage-chart { width: 100%; height: 176px; display: block; }
+
+    .allocation-row {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 0;
+      border-top: 1px solid var(--outline);
+    }
+
+    .allocation,
+    .decision {
+      padding: 16px 18px 18px;
+    }
+
+    .allocation { border-right: 1px solid var(--outline); }
+    .mini-title { color: var(--quiet); font-size: 9px; letter-spacing: 0.07rem; text-transform: uppercase; }
+
+    .mix-bar {
+      height: 8px;
+      display: flex;
+      overflow: hidden;
+      margin: 12px 0;
+      border-radius: 999px;
+      background: var(--grid);
+    }
+
+    .mix-bar span:nth-child(1) { width: 33%; background: #176f8f; }
+    .mix-bar span:nth-child(2) { width: 34%; background: #71bfc5; }
+    .mix-bar span:nth-child(3) { width: 33%; background: #8e70dc; }
+
+    .mix-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .mix-legend span {
+      padding: 5px 7px;
+      border: 1px solid var(--outline);
+      border-radius: 5px;
+      color: var(--muted);
+      background: var(--surface-soft);
+      font-size: 8px;
+      text-transform: uppercase;
+    }
+
+    .decision strong {
+      display: block;
+      margin-top: 10px;
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .decision p { margin: 5px 0 0; color: var(--muted); font-size: 9px; line-height: 1.45; }
+
+    .proof-strip {
+      border-top: 1px solid var(--outline);
+      border-bottom: 1px solid var(--outline);
+      background: color-mix(in srgb, var(--surface) 62%, transparent);
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .proof-item {
+      min-height: 122px;
+      padding: 28px 26px;
+      border-right: 1px solid var(--outline);
+    }
+
+    .proof-item:last-child { border-right: 0; }
+    .proof-item strong { display: block; margin-bottom: 8px; font-size: 20px; font-weight: 500; }
+    .proof-item span { color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+    .section { padding: 112px 0; }
+    .section-heading { max-width: 760px; margin-bottom: 52px; }
+
+    .section h2 {
+      margin: 18px 0 16px;
+      font-size: clamp(38px, 5vw, 62px);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.045em;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      padding: 30px;
+      border: 1px solid var(--outline);
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .feature-number {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15rem;
+    }
+
+    .feature-card h3 {
+      margin: 50px 0 14px;
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .feature-tag {
+      align-self: flex-start;
+      margin-top: auto;
+      padding: 6px 9px;
+      border: 1px solid var(--outline);
+      border-radius: 999px;
+      color: var(--quiet);
+      background: var(--surface-soft);
+      font-size: 9px;
+      letter-spacing: 0.06rem;
+      text-transform: uppercase;
+    }
+
+    .workflow {
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: 70px;
+      align-items: start;
+    }
+
+    .workflow-intro {
+      position: sticky;
+      top: 118px;
+    }
+
+    .workflow-intro h2 { margin-top: 18px; }
+    .workflow-intro p { color: var(--muted); font-size: 16px; line-height: 1.7; }
+
+    .workflow-list {
+      border-top: 1px solid var(--outline-strong);
+    }
+
+    .workflow-step {
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 24px;
+      padding: 31px 0;
+      border-bottom: 1px solid var(--outline);
+    }
+
+    .step-index { color: var(--accent); font-size: 12px; letter-spacing: 0.1rem; }
+    .workflow-step h3 { margin: 0 0 9px; font-size: 22px; font-weight: 500; }
+    .workflow-step p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+
+    .principle-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      overflow: hidden;
+      border: 1px solid var(--outline);
+      border-radius: 14px;
+      background: var(--surface);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .principle-copy { padding: 58px; }
+    .principle-copy h2 { margin-top: 18px; }
+    .principle-copy p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.75; }
+
+    .principle-list {
+      display: grid;
+      align-content: center;
+      padding: 44px;
+      border-left: 1px solid var(--outline);
+      background: var(--surface-soft);
+    }
+
+    .principle-row {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--outline);
+    }
+
+    .principle-row:last-child { border-bottom: 0; }
+    .check { color: var(--green); font-size: 20px; }
+    .principle-row strong { display: block; margin-bottom: 5px; font-size: 15px; font-weight: 500; }
+    .principle-row span { color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+    .closing {
+      padding: 110px 0 92px;
+      text-align: center;
+    }
+
+    .closing-inner {
+      position: relative;
+      overflow: hidden;
+      padding: 76px 32px;
+      border: 1px solid var(--outline);
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--surface), color-mix(in srgb, var(--accent-soft) 45%, var(--surface)));
+      box-shadow: var(--shadow);
+    }
+
+    .closing h2 {
+      max-width: 780px;
+      margin: 18px auto 18px;
+      font-size: clamp(38px, 5vw, 62px);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -0.045em;
+    }
+
+    .closing p {
+      max-width: 650px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .site-footer {
+      padding: 36px 0 50px;
+      border-top: 1px solid var(--outline);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 28px;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.65;
+      letter-spacing: 0.04rem;
+    }
+
+    .footer-inner strong { display: block; margin-bottom: 6px; color: var(--ink); font-size: 12px; font-weight: 500; }
+    .footer-disclaimer { max-width: 690px; text-align: right; }
+
+    @media (max-width: 1040px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-copy-block { max-width: 780px; }
+      .dashboard-frame { max-width: 780px; }
+      .feature-grid { grid-template-columns: 1fr 1fr; }
+      .feature-card:last-child { grid-column: 1 / -1; min-height: 260px; }
+    }
+
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 28px, 1180px); }
+      .header-inner { min-height: 66px; }
+      .brand img { width: 84px; }
+      .stage-mark { padding-left: 10px; font-size: 10px; letter-spacing: 0.1rem; }
+      .header-link { display: none; }
+      .header-actions .button { display: none; }
+      .hero { gap: 44px; padding: 70px 0 54px; }
+      .hero h1 { font-size: clamp(44px, 14vw, 66px); }
+      .hero-copy { font-size: 16px; }
+      .dashboard-frame { padding: 7px; border-radius: 13px; }
+      .metric-grid { grid-template-columns: 1fr 1fr; }
+      .metric:nth-child(2) { border-right: 0; }
+      .metric:nth-child(-n+2) { border-bottom: 1px solid var(--outline); }
+      .allocation-row { grid-template-columns: 1fr; }
+      .allocation { border-right: 0; border-bottom: 1px solid var(--outline); }
+      .proof-grid { grid-template-columns: 1fr 1fr; }
+      .proof-item:nth-child(2) { border-right: 0; }
+      .proof-item:nth-child(-n+2) { border-bottom: 1px solid var(--outline); }
+      .section { padding: 82px 0; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature-card:last-child { grid-column: auto; }
+      .workflow { grid-template-columns: 1fr; gap: 40px; }
+      .workflow-intro { position: static; }
+      .principle-panel { grid-template-columns: 1fr; }
+      .principle-copy { padding: 38px 28px; }
+      .principle-list { padding: 26px 28px; border-top: 1px solid var(--outline); border-left: 0; }
+      .closing { padding: 76px 0; }
+      .closing-inner { padding: 58px 22px; }
+      .footer-inner { flex-direction: column; }
+      .footer-disclaimer { text-align: left; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="CLAE home">
+        <img src="/logo.svg?v=7" alt="CLAE" />
+        <span class="stage-mark">Stage</span>
+      </a>
+
+      <div class="header-actions">
+        <a class="header-link" href="#capabilities">Capabilities</a>
+        <a class="header-link" href="#method">How it reads</a>
+        <a class="button" href="https://dashboard.clae.io/" target="_blank" rel="noopener noreferrer">Open dashboard <span aria-hidden="true">↗</span></a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+          <span class="theme-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="shell hero">
+      <div class="hero-copy-block">
+        <span class="eyebrow">System intelligence, made legible</span>
+        <h1>See the system <span>think.</span></h1>
+        <p class="hero-copy">
+          CLAE Stage is the read-only operating view of a proprietary quantitative system—bringing market context, allocation decisions, execution, risk, and outcomes into one clear dashboard.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button" href="https://dashboard.clae.io/" target="_blank" rel="noopener noreferrer">View Stage <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#capabilities">Explore the system</a>
+        </div>
+
+        <div class="trust-line" aria-label="Platform characteristics">
+          <span>Read-only</span>
+          <span>Evidence-linked</span>
+          <span>Privately operated</span>
+        </div>
+      </div>
+
+      <div class="dashboard-frame" aria-label="Illustrative CLAE Stage dashboard preview">
+        <div class="dashboard">
+          <div class="dash-bar">
+            <div class="dash-title">System overview</div>
+            <div class="live-badge">Real DB</div>
+          </div>
+
+          <div class="metric-grid">
+            <div class="metric">
+              <div class="metric-label">System state</div>
+              <div class="metric-value">Active</div>
+              <div class="metric-note">Telemetry current</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Allocation</div>
+              <div class="metric-value">55.3%</div>
+              <div class="metric-note">Latest deployment</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Protection</div>
+              <div class="metric-value">96.6%</div>
+              <div class="metric-note">Outcome coverage</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Market</div>
+              <div class="metric-value">Confirmed</div>
+              <div class="metric-note">Leadership detected</div>
+            </div>
+          </div>
+
+          <div class="chart-panel">
+            <div class="chart-head">
+              <strong>CLAE vs market · cumulative return</strong>
+              <span>Alpha +0.68%</span>
+            </div>
+            <canvas id="stage-chart" role="img" aria-label="Illustrative line chart comparing CLAE with a market benchmark"></canvas>
+          </div>
+
+          <div class="allocation-row">
+            <div class="allocation">
+              <div class="mini-title">Centralized selected mix</div>
+              <div class="mix-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="mix-legend"><span>ETF</span><span>Leadership</span><span>Machine learning</span></div>
+            </div>
+            <div class="decision">
+              <div class="mini-title">Latest decision</div>
+              <strong>Leadership confirmed</strong>
+              <p>Every selected opportunity keeps its source, rank, gate, and execution outcome.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof-strip" aria-label="CLAE Stage principles">
+      <div class="shell proof-grid">
+        <div class="proof-item"><strong>Four paths</strong><span>ETF, leadership, score rank, and machine learning in one allocation view.</span></div>
+        <div class="proof-item"><strong>One record</strong><span>Intent, blocker, order, fill, position path, and exit remain connected.</span></div>
+        <div class="proof-item"><strong>Point in time</strong><span>Decisions are shown with the evidence that existed when they were made.</span></div>
+        <div class="proof-item"><strong>Read-only</strong><span>The dashboard explains the system. It does not provide an investment service.</span></div>
+      </div>
+    </section>
+
+    <section class="shell section" id="capabilities">
+      <div class="section-heading">
+        <span class="eyebrow">One dashboard, complete context</span>
+        <h2>From market signal to measured outcome.</h2>
+        <p>Stage turns a complex trading system into a coherent operating narrative. It shows what the system saw, what it intended to do, what actually happened, and what followed.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span class="feature-number">01 / Observe</span>
+          <h3>See participation in context.</h3>
+          <p>Compare CLAE with SPY, QQQ, MTUM, and sector ETFs while reading leadership state, exposure, allocation mix, and the market regime behind each checkpoint.</p>
+          <span class="feature-tag">Market + allocation</span>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-number">02 / Explain</span>
+          <h3>Trace every decision.</h3>
+          <p>Follow each candidate from source sleeve and centralized rank through timing checks, execution gates, broker actions, stops, and the exact reason it was bought, deferred, or rejected.</p>
+          <span class="feature-tag">Decision lineage</span>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-number">03 / Verify</span>
+          <h3>Judge the system honestly.</h3>
+          <p>Separate intent from fills, live outcomes from counterfactuals, and short-term noise from persistent failure modes using coverage, version identity, replay evidence, and data-quality checks.</p>
+          <span class="feature-tag">Audit + outcomes</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell section workflow" id="method">
+      <div class="workflow-intro">
+        <span class="eyebrow">How Stage reads the system</span>
+        <h2>Not a black box. A chain of evidence.</h2>
+        <p>Every layer answers a different question. Together they explain whether CLAE found the right opportunity, entered it defensibly, protected it correctly, and retained the move.</p>
+      </div>
+
+      <div class="workflow-list">
+        <article class="workflow-step">
+          <span class="step-index">01</span>
+          <div><h3>Detect</h3><p>Market and sector leadership, breadth, momentum, and candidate-level strength establish where opportunity may be developing.</p></div>
+        </article>
+        <article class="workflow-step">
+          <span class="step-index">02</span>
+          <div><h3>Allocate</h3><p>Independent ETF, leadership, score-rank, and machine-learning paths retain their own evidence while competing in a centralized opportunity ranking.</p></div>
+        </article>
+        <article class="workflow-step">
+          <span class="step-index">03</span>
+          <div><h3>Execute</h3><p>VWAP, extension, spread, liquidity, and point-in-time checks distinguish a valid signal from a defensible entry.</p></div>
+        </article>
+        <article class="workflow-step">
+          <span class="step-index">04</span>
+          <div><h3>Protect</h3><p>Position-specific risk rules, broker protection, leadership persistence, and bounded exit deferrals manage the trade after entry.</p></div>
+        </article>
+        <article class="workflow-step">
+          <span class="step-index">05</span>
+          <div><h3>Learn</h3><p>Canonical outcomes and prospective telemetry reveal where alpha was created, lost, missed, or simply not available.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell section">
+      <div class="principle-panel">
+        <div class="principle-copy">
+          <span class="eyebrow">Built for accountability</span>
+          <h2>The dashboard is part of the system.</h2>
+          <p>Stage is not a decorative reporting layer. It is the evidence surface CLAE uses to identify operational failures, test changes, separate real outcomes from reconstructions, and decide what deserves further study.</p>
+        </div>
+        <div class="principle-list">
+          <div class="principle-row"><span class="check">✓</span><div><strong>Version-aware</strong><span>Engine, policy, rule stack, and build identity travel with each run.</span></div></div>
+          <div class="principle-row"><span class="check">✓</span><div><strong>Source-aware</strong><span>Every selected opportunity remains attributable to its original sleeve and evidence.</span></div></div>
+          <div class="principle-row"><span class="check">✓</span><div><strong>Coverage-aware</strong><span>Missing telemetry is reported as missing—never silently treated as zero.</span></div></div>
+          <div class="principle-row"><span class="check">✓</span><div><strong>Outcome-aware</strong><span>Intent, terminal action, fill, risk path, exit, and post-exit behavior stay distinct.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell closing">
+      <div class="closing-inner">
+        <span class="eyebrow">CLAE Stage</span>
+        <h2>A quantitative system should be inspectable.</h2>
+        <p>Explore the read-only dashboard behind CLAE’s research, allocation, execution, risk, and audit framework.</p>
+        <a class="button" href="https://dashboard.clae.io/" target="_blank" rel="noopener noreferrer">Open dashboard <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><strong>CLAE Stage</strong>© 2026 CLAE — T3 Analytix LLC</div>
+      <div class="footer-disclaimer">CLAE is a privately operated quantitative research and trading system. Stage is a read-only informational dashboard. It is not an investment adviser, broker-dealer, investment product, solicitation, or offer to buy or sell securities.</div>
+    </div>
+  </footer>
+
+  <script>
+    const themeToggle = document.querySelector('.theme-toggle');
+    const chart = document.getElementById('stage-chart');
+
+    function syncThemeToggle() {
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+      themeToggle.setAttribute('aria-label', label);
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+      themeToggle.title = label;
+    }
+
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function drawChart() {
+      const ratio = window.devicePixelRatio || 1;
+      const rect = chart.getBoundingClientRect();
+      chart.width = Math.max(1, Math.round(rect.width * ratio));
+      chart.height = Math.max(1, Math.round(rect.height * ratio));
+      const ctx = chart.getContext('2d');
+      ctx.scale(ratio, ratio);
+
+      const width = rect.width;
+      const height = rect.height;
+      const pad = { top: 16, right: 8, bottom: 18, left: 8 };
+      const plotW = width - pad.left - pad.right;
+      const plotH = height - pad.top - pad.bottom;
+      const system = [0, 0.6, 0.2, 1.5, 1.2, 2.3, 2.0, 3.2, 3.0, 3.4, 2.9, 4.2, 3.7, 4.5, 4.1, 5.1, 4.4, 5.6, 5.2, 6.1];
+      const market = [0, 0.2, 0.7, 0.5, 1.0, 1.6, 1.1, 2.0, 1.5, 2.4, 2.2, 3.0, 2.7, 3.5, 3.1, 4.0, 3.6, 4.4, 4.0, 5.1];
+      const min = -0.3;
+      const max = 6.6;
+      const x = index => pad.left + (index / (system.length - 1)) * plotW;
+      const y = value => pad.top + (1 - (value - min) / (max - min)) * plotH;
+
+      ctx.clearRect(0, 0, width, height);
+      ctx.strokeStyle = cssVar('--grid');
+      ctx.lineWidth = 1;
+      [0.2, 0.5, 0.8].forEach(part => {
+        const gy = pad.top + plotH * part;
+        ctx.beginPath();
+        ctx.moveTo(pad.left, gy);
+        ctx.lineTo(width - pad.right, gy);
+        ctx.stroke();
+      });
+
+      const gradient = ctx.createLinearGradient(0, pad.top, 0, height);
+      gradient.addColorStop(0, 'rgba(20, 109, 138, 0.24)');
+      gradient.addColorStop(1, 'rgba(20, 109, 138, 0.01)');
+      ctx.beginPath();
+      system.forEach((value, index) => index === 0 ? ctx.moveTo(x(index), y(value)) : ctx.lineTo(x(index), y(value)));
+      ctx.lineTo(x(system.length - 1), height - pad.bottom);
+      ctx.lineTo(x(0), height - pad.bottom);
+      ctx.closePath();
+      ctx.fillStyle = gradient;
+      ctx.fill();
+
+      function line(values, color, lineWidth) {
+        ctx.beginPath();
+        values.forEach((value, index) => index === 0 ? ctx.moveTo(x(index), y(value)) : ctx.lineTo(x(index), y(value)));
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lineWidth;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        ctx.stroke();
+      }
+
+      line(market, '#f4a137', 1.6);
+      line(system, cssVar('--accent'), 2.6);
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = nextTheme;
+      try { localStorage.setItem('clae-theme', nextTheme); } catch (_) {}
+      syncThemeToggle();
+      drawChart();
+    });
+
+    window.addEventListener('resize', drawChart);
+    syncThemeToggle();
+    requestAnimationFrame(drawChart);
+  </script>
+</body>
+</html>
