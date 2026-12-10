@@ -3,8 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="CLAE Analytics is an evidence-first dashboard for investment and trading decisions." />
-  <title>CLAE Analytics — Investment &amp; Trading Intelligence</title>
+  <meta name="description" content="Understand portfolio performance, evaluate trading decisions and uncover investment process inefficiencies with CLAE Analytics. Built for active investors, systematic traders and investment teams." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://www.clae.io/stage/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.clae.io/stage/" />
+  <meta property="og:title" content="CLAE Analytics | Investment &amp; Trading Analytics" />
+  <meta property="og:description" content="Understand portfolio performance, evaluate trading decisions and uncover investment process inefficiencies with CLAE Analytics." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="CLAE Analytics | Investment &amp; Trading Analytics" />
+  <meta name="twitter:description" content="Understand portfolio performance, evaluate trading decisions and uncover investment process inefficiencies with CLAE Analytics. Built for active investors, systematic traders and investment teams." />
+  <title>CLAE Analytics | Investment &amp; Trading Analytics</title>
 
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3" />
   <link rel="shortcut icon" href="/favicon-32.png?v=3" />
@@ -72,6 +81,8 @@
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+    section[id],
+    #dashboard-preview { scroll-margin-top: 96px; }
 
     body {
       margin: 0;
@@ -138,19 +149,62 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
     }
 
     .header-link {
       color: var(--muted);
-      font-size: 12px;
-      letter-spacing: 0.08rem;
+      font-size: 10px;
+      letter-spacing: 0.055rem;
       text-decoration: none;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .header-link:hover,
     .header-link:focus-visible { color: var(--accent-strong); outline: none; }
+
+    .mobile-nav { display: none; position: relative; }
+    .mobile-nav summary {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--outline);
+      border-radius: 8px;
+      color: var(--ink);
+      background: var(--surface);
+      cursor: pointer;
+      list-style: none;
+    }
+    .mobile-nav summary::-webkit-details-marker { display: none; }
+    .mobile-nav summary::before { content: "\2630"; font-size: 17px; }
+    .mobile-nav[open] summary::before { content: "\00d7"; font-size: 22px; }
+    .mobile-nav-panel {
+      position: absolute;
+      z-index: 30;
+      top: 46px;
+      right: 0;
+      width: min(290px, calc(100vw - 28px));
+      display: grid;
+      gap: 4px;
+      padding: 12px;
+      border: 1px solid var(--outline);
+      border-radius: 10px;
+      background: var(--surface);
+      box-shadow: var(--shadow-soft);
+    }
+    .mobile-nav-panel a {
+      padding: 11px 10px;
+      border-radius: 6px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.06rem;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .mobile-nav-panel a:hover,
+    .mobile-nav-panel a:focus-visible { color: var(--ink); background: var(--accent-soft); outline: none; }
 
     .theme-toggle {
       width: 38px;
@@ -243,43 +297,44 @@
       display: grid;
       grid-template-columns: minmax(0, 0.88fr) minmax(560px, 1.12fr);
       align-items: center;
-      gap: 64px;
-      min-height: 735px;
-      padding: 88px 0 76px;
+      gap: 52px;
+      min-height: 650px;
+      padding: 64px 0 58px;
     }
 
     .hero h1 {
-      margin: 24px 0 24px;
+      margin: 18px 0 20px;
       max-width: 650px;
-      font-size: clamp(48px, 6vw, 80px);
+      font-size: clamp(44px, 4.5vw, 64px);
       font-weight: 500;
       line-height: 0.98;
       letter-spacing: -0.055em;
     }
 
-    .hero h1 span { color: var(--accent); }
+    .hero h1 .headline-phrase { display: inline-block; white-space: nowrap; }
+    .hero h1 .headline-accent { color: var(--accent); }
 
     .hero-copy {
       max-width: 590px;
       margin: 0;
       color: var(--muted);
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 400;
-      line-height: 1.7;
+      line-height: 1.58;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-top: 34px;
+      margin-top: 26px;
     }
 
     .trust-line {
       display: flex;
       flex-wrap: wrap;
       gap: 10px 18px;
-      margin-top: 38px;
+      margin-top: 28px;
       color: var(--quiet);
       font-size: 11px;
       letter-spacing: 0.045rem;
@@ -464,8 +519,8 @@
     }
 
     .proof-item {
-      min-height: 122px;
-      padding: 28px 26px;
+      min-height: 104px;
+      padding: 22px 24px;
       border-right: 1px solid var(--outline);
     }
 
@@ -473,12 +528,12 @@
     .proof-item strong { display: block; margin-bottom: 8px; font-size: 20px; font-weight: 500; }
     .proof-item span { color: var(--muted); font-size: 12px; line-height: 1.5; }
 
-    .section { padding: 112px 0; }
-    .section-heading { max-width: 760px; margin-bottom: 52px; }
+    .section { padding: 78px 0; }
+    .section-heading { max-width: 720px; margin-bottom: 34px; }
 
     .section h2 {
-      margin: 18px 0 16px;
-      font-size: clamp(38px, 5vw, 62px);
+      margin: 14px 0 12px;
+      font-size: clamp(36px, 4.5vw, 56px);
       font-weight: 500;
       line-height: 1.05;
       letter-spacing: -0.045em;
@@ -487,8 +542,8 @@
     .section-heading p {
       margin: 0;
       color: var(--muted);
-      font-size: 17px;
-      line-height: 1.7;
+      font-size: 16px;
+      line-height: 1.6;
     }
 
     .feature-grid {
@@ -498,10 +553,10 @@
     }
 
     .feature-card {
-      min-height: 310px;
+      min-height: 248px;
       display: flex;
       flex-direction: column;
-      padding: 30px;
+      padding: 26px;
       border: 1px solid var(--outline);
       border-radius: 12px;
       background: var(--surface);
@@ -516,7 +571,7 @@
     }
 
     .feature-card h3 {
-      margin: 50px 0 14px;
+      margin: 30px 0 12px;
       font-size: 24px;
       font-weight: 500;
       letter-spacing: -0.03em;
@@ -526,7 +581,7 @@
       margin: 0;
       color: var(--muted);
       font-size: 14px;
-      line-height: 1.7;
+      line-height: 1.6;
     }
 
     .feature-tag {
@@ -542,10 +597,31 @@
       text-transform: uppercase;
     }
 
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .audience-card {
+      min-height: 274px;
+      padding: 26px;
+      border: 1px solid var(--outline);
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .audience-card h3 { margin: 0 0 14px; font-size: 23px; font-weight: 500; letter-spacing: -0.025em; }
+    .audience-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .capability-list { display: grid; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+    .capability-list li { display: flex; gap: 9px; align-items: center; color: var(--ink); font-size: 12px; }
+    .capability-list li::before { content: ""; width: 6px; height: 6px; flex: 0 0 6px; border-radius: 50%; background: var(--accent); }
+
     .workflow {
       display: grid;
       grid-template-columns: 0.82fr 1.18fr;
-      gap: 70px;
+      gap: 54px;
       align-items: start;
     }
 
@@ -555,7 +631,7 @@
     }
 
     .workflow-intro h2 { margin-top: 18px; }
-    .workflow-intro p { color: var(--muted); font-size: 16px; line-height: 1.7; }
+    .workflow-intro p { color: var(--muted); font-size: 15px; line-height: 1.6; }
 
     .workflow-list {
       border-top: 1px solid var(--outline-strong);
@@ -565,7 +641,7 @@
       display: grid;
       grid-template-columns: 70px 1fr;
       gap: 24px;
-      padding: 31px 0;
+      padding: 23px 0;
       border-bottom: 1px solid var(--outline);
     }
 
@@ -584,14 +660,14 @@
       box-shadow: var(--shadow-soft);
     }
 
-    .principle-copy { padding: 58px; }
+    .principle-copy { padding: 42px; }
     .principle-copy h2 { margin-top: 18px; }
-    .principle-copy p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.75; }
+    .principle-copy p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
 
     .principle-list {
       display: grid;
       align-content: center;
-      padding: 44px;
+      padding: 30px 36px;
       border-left: 1px solid var(--outline);
       background: var(--surface-soft);
     }
@@ -601,7 +677,7 @@
       grid-template-columns: 36px 1fr;
       gap: 12px;
       align-items: start;
-      padding: 18px 0;
+      padding: 14px 0;
       border-bottom: 1px solid var(--outline);
     }
 
@@ -610,15 +686,78 @@
     .principle-row strong { display: block; margin-bottom: 5px; font-size: 15px; font-weight: 500; }
     .principle-row span { color: var(--muted); font-size: 12px; line-height: 1.5; }
 
+    .question-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--outline-strong);
+    }
+
+    .question-card {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      min-height: 118px;
+      align-items: start;
+      padding: 23px 24px;
+      border-right: 1px solid var(--outline);
+      border-bottom: 1px solid var(--outline);
+      background: color-mix(in srgb, var(--surface) 72%, transparent);
+    }
+    .question-card:nth-child(even) { border-right: 0; }
+    .question-card .step-index { padding-top: 4px; }
+    .question-copy { display: grid; gap: 9px; }
+    .question-label {
+      color: var(--accent);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.09rem;
+      text-transform: uppercase;
+    }
+    .question-card strong { font-size: 17px; font-weight: 500; line-height: 1.45; }
+
+    .accountability-note {
+      margin: 26px 0 0;
+      color: var(--quiet);
+      font-size: 11px;
+      line-height: 1.65;
+    }
+
+    .insights-panel {
+      display: grid;
+      gap: 30px;
+      padding: 36px 40px;
+      border: 1px solid var(--outline);
+      border-radius: 14px;
+      background: var(--surface);
+      box-shadow: var(--shadow-soft);
+    }
+    .insights-panel h2 { margin: 12px 0 10px; font-size: clamp(30px, 4vw, 44px); }
+    .insights-panel p { max-width: 720px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .insights-head { display: flex; justify-content: space-between; gap: 28px; align-items: end; }
+    .insights-categories {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--outline-strong);
+    }
+    .insight-category { padding: 20px 22px 0 0; border-right: 1px solid var(--outline); }
+    .insight-category + .insight-category { padding-left: 24px; }
+    .insight-category:last-child { border-right: 0; padding-right: 0; }
+    .insight-category strong { display: block; margin: 8px 0 9px; font-size: 15px; font-weight: 500; }
+    .insight-category p { font-size: 12px; line-height: 1.6; }
+    .coming-soon { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; color: var(--quiet); font-size: 10px; letter-spacing: 0.07rem; text-transform: uppercase; }
+    .coming-soon::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
+
+    .cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
     .closing {
-      padding: 110px 0 92px;
+      padding: 76px 0 68px;
       text-align: center;
     }
 
     .closing-inner {
       position: relative;
       overflow: hidden;
-      padding: 76px 32px;
+      padding: 54px 30px;
       border: 1px solid var(--outline);
       border-radius: 16px;
       background: linear-gradient(135deg, var(--surface), color-mix(in srgb, var(--accent-soft) 45%, var(--surface)));
@@ -627,8 +766,8 @@
 
     .closing h2 {
       max-width: 780px;
-      margin: 18px auto 18px;
-      font-size: clamp(38px, 5vw, 62px);
+      margin: 14px auto 14px;
+      font-size: clamp(36px, 4.5vw, 56px);
       font-weight: 500;
       line-height: 1.06;
       letter-spacing: -0.045em;
@@ -636,14 +775,14 @@
 
     .closing p {
       max-width: 650px;
-      margin: 0 auto 30px;
+      margin: 0 auto 24px;
       color: var(--muted);
       font-size: 15px;
-      line-height: 1.7;
+      line-height: 1.6;
     }
 
     .site-footer {
-      padding: 36px 0 50px;
+      padding: 28px 0 36px;
       border-top: 1px solid var(--outline);
     }
 
@@ -662,23 +801,37 @@
     .footer-disclaimer { max-width: 690px; text-align: right; }
 
     @media (max-width: 1040px) {
+      .header-link { display: none; }
+      .mobile-nav { display: block; }
       .hero { grid-template-columns: 1fr; min-height: auto; }
       .hero-copy-block { max-width: 780px; }
       .dashboard-frame { max-width: 780px; }
       .feature-grid { grid-template-columns: 1fr 1fr; }
       .feature-card:last-child { grid-column: 1 / -1; min-height: 260px; }
+      .audience-grid { grid-template-columns: 1fr 1fr; }
+      .audience-card:last-child { grid-column: 1 / -1; }
     }
 
     @media (max-width: 760px) {
       .shell { width: min(100% - 28px, 1180px); }
-      .header-inner { min-height: 66px; }
+      .header-inner { min-height: 58px; }
       .brand-name { font-size: 25px; }
       .product-mark { padding-left: 10px; font-size: 10px; letter-spacing: 0.1rem; }
-      .header-link { display: none; }
       .header-actions .button { display: none; }
-      .hero { gap: 44px; padding: 70px 0 54px; }
-      .hero h1 { font-size: clamp(44px, 14vw, 66px); }
-      .hero-copy { font-size: 16px; }
+      .hero { gap: 30px; padding: 34px 0 36px; }
+      .hero h1 {
+        max-width: 540px;
+        margin: 12px 0 14px;
+        font-size: clamp(40px, 9.8vw, 50px);
+        line-height: 0.96;
+        letter-spacing: -0.06em;
+      }
+      .hero-copy { font-size: 15px; line-height: 1.5; }
+      .hero-actions { gap: 9px; margin-top: 20px; }
+      .hero-actions .button { padding: 11px 14px; }
+      .trust-line { gap: 8px 14px; margin-top: 18px; font-size: 9px; }
+      .trust-line span { gap: 6px; }
+      .trust-line span::before { width: 5px; height: 5px; box-shadow: 0 0 0 3px var(--green-soft); }
       .dashboard-frame { padding: 7px; border-radius: 13px; }
       .metric-grid { grid-template-columns: 1fr 1fr; }
       .metric:nth-child(2) { border-right: 0; }
@@ -688,16 +841,26 @@
       .proof-grid { grid-template-columns: 1fr 1fr; }
       .proof-item:nth-child(2) { border-right: 0; }
       .proof-item:nth-child(-n+2) { border-bottom: 1px solid var(--outline); }
-      .section { padding: 82px 0; }
+      .section { padding: 62px 0; }
       .feature-grid { grid-template-columns: 1fr; }
       .feature-card:last-child { grid-column: auto; }
+      .audience-grid { grid-template-columns: 1fr; }
+      .audience-card:last-child { grid-column: auto; }
       .workflow { grid-template-columns: 1fr; gap: 40px; }
       .workflow-intro { position: static; }
       .principle-panel { grid-template-columns: 1fr; }
       .principle-copy { padding: 38px 28px; }
       .principle-list { padding: 26px 28px; border-top: 1px solid var(--outline); border-left: 0; }
-      .closing { padding: 76px 0; }
-      .closing-inner { padding: 58px 22px; }
+      .question-grid { grid-template-columns: 1fr; }
+      .question-card { border-right: 0; }
+      .insights-panel { gap: 24px; padding: 34px 28px; }
+      .insights-head { align-items: flex-start; flex-direction: column; }
+      .insights-categories { grid-template-columns: 1fr; }
+      .insight-category,
+      .insight-category + .insight-category { padding: 20px 0; border-right: 0; border-bottom: 1px solid var(--outline); }
+      .insight-category:last-child { border-bottom: 0; padding-bottom: 0; }
+      .closing { padding: 58px 0; }
+      .closing-inner { padding: 44px 22px; }
       .footer-inner { flex-direction: column; }
       .footer-disclaimer { text-align: left; }
     }
@@ -709,7 +872,7 @@
   </style>
 </head>
 <body>
-  <header class="site-header">
+  <header class="site-header" id="navigation">
     <div class="shell header-inner">
       <a class="brand" href="/" aria-label="CLAE home">
         <span class="brand-name">CLAE</span>
@@ -718,8 +881,22 @@
 
       <div class="header-actions">
         <a class="header-link" href="#capabilities">Capabilities</a>
-        <a class="header-link" href="#method">How it reads</a>
-        <a class="button" href="https://dashboard.clae.io/" target="_blank" rel="noopener noreferrer">Open dashboard <span aria-hidden="true">↗</span></a>
+        <a class="header-link" href="#how-it-works">How It Works</a>
+        <a class="header-link" href="#who-its-for">Who It's For</a>
+        <a class="header-link" href="#insights">Insights</a>
+        <a class="header-link" href="https://dashboard.clae.io/" target="_blank" rel="noopener noreferrer">Explore Demo</a>
+        <a class="button" href="mailto:raghav.rao@t3analytix.com?subject=CLAE%20Analytics%20Early%20Access">Early Access</a>
+        <details class="mobile-nav">
+          <summary aria-label="Open navigation"></summary>
+          <nav class="mobile-nav-panel" aria-label="Mobile navigation">
+            <a href="#capabilities">Capabilities</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#who-its-for">Who It's For</a>
+            <a href="#insights">Insights</a>
+            <a href="https://dashboard.clae.io/" target="_blank" rel="noopener noreferrer">Explore Demo</a>
+            <a href="mailto:raghav.rao@t3analytix.com?subject=CLAE%20Analytics%20Early%20Access">Early Access</a>
+          </nav>
+        </details>
         <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
           <span class="theme-icon" aria-hidden="true"></span>
         </button>
@@ -728,38 +905,38 @@
   </header>
 
   <main>
-    <section class="shell hero">
+    <section class="shell hero" id="hero">
       <div class="hero-copy-block">
-        <span class="eyebrow">Investment and trading analytics</span>
-        <h1>See every decision <span>clearly.</span></h1>
+        <span class="eyebrow">Investment &amp; trading analytics</span>
+        <h1><span class="headline-phrase">Understand your</span> <span class="headline-phrase">performance.</span><br><span class="headline-accent"><span class="headline-phrase">Improve your</span> <span class="headline-phrase">process.</span></span></h1>
         <p class="hero-copy">
-          CLAE Analytics is an evidence-first dashboard for any investment or trading process—bringing market context, portfolio decisions, execution, risk, and outcomes into one clear operating view.
+          Connect portfolio performance, trading activity, market context and risk. See what's working, where performance is lost and how decisions translate into outcomes.
         </p>
 
         <div class="hero-actions">
-          <a class="button" href="https://dashboard.clae.io/" target="_blank" rel="noopener noreferrer">View analytics <span aria-hidden="true">↗</span></a>
-          <a class="button secondary" href="#capabilities">Explore the dashboard</a>
+          <a class="button" href="https://dashboard.clae.io/" target="_blank" rel="noopener noreferrer">Explore dashboard <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="mailto:raghav.rao@t3analytix.com?subject=CLAE%20Analytics%20Early%20Access">Request early access</a>
         </div>
 
         <div class="trust-line" aria-label="Platform characteristics">
           <span>Read-only</span>
           <span>Evidence-linked</span>
-          <span>Process agnostic</span>
+          <span>Strategy agnostic</span>
         </div>
       </div>
 
-      <div class="dashboard-frame" aria-label="Illustrative CLAE Analytics dashboard preview">
+      <div class="dashboard-frame" id="dashboard-preview" aria-label="Illustrative CLAE Analytics dashboard preview">
         <div class="dashboard">
           <div class="dash-bar">
             <div class="dash-title">Portfolio intelligence</div>
-            <div class="live-badge">Real DB</div>
+            <div class="live-badge">Illustrative</div>
           </div>
 
           <div class="metric-grid">
             <div class="metric">
               <div class="metric-label">Portfolio state</div>
               <div class="metric-value">Active</div>
-              <div class="metric-note">Telemetry current</div>
+              <div class="metric-note">Activity current</div>
             </div>
             <div class="metric">
               <div class="metric-label">Allocation</div>
@@ -802,111 +979,167 @@
       </div>
     </section>
 
-    <section class="proof-strip" aria-label="CLAE Analytics principles">
+    <section class="proof-strip" id="platform-characteristics" aria-label="CLAE Analytics principles">
       <div class="shell proof-grid">
-        <div class="proof-item"><strong>Any process</strong><span>Research, models, screens, strategies, and overlays share one explainable view.</span></div>
-        <div class="proof-item"><strong>One record</strong><span>Intent, blocker, order, fill, position path, and exit remain connected.</span></div>
-        <div class="proof-item"><strong>Point in time</strong><span>Decisions are shown with the evidence that existed when they were made.</span></div>
-        <div class="proof-item"><strong>Process agnostic</strong><span>Connect the analytics layer to an existing investment or trading workflow without replacing its methodology.</span></div>
+        <div class="proof-item"><strong>01 — Any process</strong><span>Research, models, screens and strategies in one explainable view.</span></div>
+        <div class="proof-item"><strong>02 — One record</strong><span>Intent, orders, fills, position paths and exits stay connected.</span></div>
+        <div class="proof-item"><strong>03 — Point in time</strong><span>See each decision with the evidence available at that moment.</span></div>
+        <div class="proof-item"><strong>04 — Process agnostic</strong><span>Add analytics without replacing your investment methodology.</span></div>
       </div>
     </section>
 
     <section class="shell section" id="capabilities">
       <div class="section-heading">
-        <span class="eyebrow">One dashboard, complete context</span>
-        <h2>From market signal to measured outcome.</h2>
-        <p>CLAE Analytics turns complex market activity into a coherent decision narrative. It shows what was observed, what was intended, what actually happened, and what followed.</p>
+        <span class="eyebrow">One platform. Complete context.</span>
+        <h2>Discover what drives your returns.</h2>
+        <p>Understand how market conditions, investment decisions and execution contribute to portfolio performance.</p>
       </div>
 
       <div class="feature-grid">
         <article class="feature-card">
-          <span class="feature-number">01 / Observe</span>
-          <h3>See participation in context.</h3>
-          <p>Compare portfolio or strategy performance with relevant benchmarks while reading market state, exposure, allocation mix, and the context behind each checkpoint.</p>
-          <span class="feature-tag">Market + allocation</span>
+          <span class="feature-number">01 / Measure</span>
+          <h3>Know what's working.</h3>
+          <p>Compare benchmarks, capital allocation, exposure and strategy contribution in one performance view.</p>
+          <span class="feature-tag">Performance + attribution</span>
         </article>
 
         <article class="feature-card">
-          <span class="feature-number">02 / Explain</span>
-          <h3>Trace every decision.</h3>
-          <p>Follow each idea or position from its originating research, strategy, screen, or model through decision gates, execution, risk controls, and the exact reason an action was taken or deferred.</p>
-          <span class="feature-tag">Decision lineage</span>
+          <span class="feature-number">02 / Diagnose</span>
+          <h3>Find where performance is lost.</h3>
+          <p>Find recurring entry, exit, sizing and risk patterns that create or erode value.</p>
+          <span class="feature-tag">Decision + execution analytics</span>
         </article>
 
         <article class="feature-card">
-          <span class="feature-number">03 / Verify</span>
-          <h3>Judge results honestly.</h3>
-          <p>Separate intent from fills, live outcomes from counterfactuals, and short-term noise from persistent failure modes using coverage, version identity, replay evidence, and data-quality checks.</p>
-          <span class="feature-tag">Audit + outcomes</span>
+          <span class="feature-number">03 / Improve</span>
+          <h3>Turn evidence into better decisions.</h3>
+          <p>Test weaknesses, missed opportunities and whether process changes improve outcomes.</p>
+          <span class="feature-tag">Research + optimization</span>
         </article>
       </div>
     </section>
 
-    <section class="shell section workflow" id="method">
+    <section class="shell section workflow" id="how-it-works">
       <div class="workflow-intro">
-        <span class="eyebrow">How the analytics layer works</span>
-        <h2>From fragmented activity to decision intelligence.</h2>
-        <p>CLAE connects the full investment record, preserves what was known at each decision, and turns activity across research, portfolios, execution, and risk into evidence your team can use.</p>
+        <span class="eyebrow">Simple to start. Powerful to explore.</span>
+        <h2>From connected data to actionable insights.</h2>
+        <p>Spend less time assembling data and more time understanding performance.</p>
+        <span class="coming-soon">Planned Early Access experience</span>
       </div>
 
       <div class="workflow-list">
         <article class="workflow-step">
           <span class="step-index">01</span>
-          <div><h3>Connect</h3><p>Bring together research signals, portfolio decisions, orders, fills, positions, market data, benchmarks, and risk events.</p></div>
+          <div><h3>Connect</h3><p>Link a supported brokerage or investment platform through read-only access.</p></div>
         </article>
         <article class="workflow-step">
           <span class="step-index">02</span>
-          <div><h3>Reconcile</h3><p>Normalize identifiers, timestamps, versions, and lifecycle events into one canonical record without erasing source context.</p></div>
+          <div><h3>Synchronize</h3><p>Organize transactions, positions and history into one consistent record.</p></div>
         </article>
         <article class="workflow-step">
           <span class="step-index">03</span>
-          <div><h3>Measure</h3><p>Track performance, alpha, beta, exposure, participation, MFE and MAE, execution quality, and risk across portfolios and strategies.</p></div>
+          <div><h3>Analyze</h3><p>Explore performance, risk, attribution and execution quality.</p></div>
         </article>
         <article class="workflow-step">
           <span class="step-index">04</span>
-          <div><h3>Explain</h3><p>Attribute outcomes to their decisions, sources, sectors, regimes, execution paths, and position lifecycle—using point-in-time evidence.</p></div>
+          <div><h3>Discover</h3><p>Uncover patterns and inefficiencies across strategies and regimes.</p></div>
         </article>
         <article class="workflow-step">
           <span class="step-index">05</span>
-          <div><h3>Improve</h3><p>Surface failure modes, data gaps, missed opportunities, and policy tradeoffs so teams can test changes and monitor what improves.</p></div>
+          <div><h3>Monitor</h3><p>Measure whether process changes deliver the intended outcomes.</p></div>
         </article>
       </div>
     </section>
 
-    <section class="shell section">
+    <section class="shell section" id="who-its-for">
+      <div class="section-heading">
+        <span class="eyebrow">Built for serious market participants</span>
+        <h2>Different strategies. One analytics platform.</h2>
+        <p>One consistent performance framework for investors, systematic traders and investment teams.</p>
+      </div>
+      <div class="audience-grid">
+        <article class="audience-card"><h3>Independent Investors</h3><p>Understand portfolio performance, capital allocation and risk across changing market environments.</p><ul class="capability-list"><li>Portfolio performance</li><li>Benchmark comparison</li><li>Exposure and allocation</li><li>Drawdown analysis</li></ul></article>
+        <article class="audience-card"><h3>Systematic Traders</h3><p>Evaluate strategy behavior, execution quality and recurring patterns across your trading activity.</p><ul class="capability-list"><li>Strategy attribution</li><li>MFE and MAE analysis</li><li>Entry and exit efficiency</li><li>Market regime analysis</li></ul></article>
+        <article class="audience-card"><h3>Investment Teams</h3><p>Establish a consistent framework for performance reviews, strategy oversight and investment research.</p><ul class="capability-list"><li>Strategy comparison</li><li>Performance diagnostics</li><li>Risk oversight</li><li>Investment process reviews</li></ul></article>
+      </div>
+    </section>
+
+    <section class="shell section" id="diagnostics">
+      <div class="section-heading">
+        <span class="eyebrow">Beyond traditional portfolio reporting</span>
+        <h2>Answer the questions that matter.</h2>
+        <p>Move beyond headline returns and investigate the decisions, patterns and market conditions behind your investment results.</p>
+      </div>
+      <div class="question-grid">
+        <div class="question-card"><span class="step-index">01</span><div class="question-copy"><span class="question-label">Performance attribution</span><strong>Which strategies are actually generating excess returns?</strong></div></div>
+        <div class="question-card"><span class="step-index">02</span><div class="question-copy"><span class="question-label">Exit efficiency</span><strong>Are your exits leaving meaningful gains on the table?</strong></div></div>
+        <div class="question-card"><span class="step-index">03</span><div class="question-copy"><span class="question-label">Market regimes</span><strong>Which market conditions consistently hurt your performance?</strong></div></div>
+        <div class="question-card"><span class="step-index">04</span><div class="question-copy"><span class="question-label">Trade quality</span><strong>How often do your trades fail to gain traction?</strong></div></div>
+        <div class="question-card"><span class="step-index">05</span><div class="question-copy"><span class="question-label">Risk effectiveness</span><strong>Are your risk controls improving overall outcomes?</strong></div></div>
+        <div class="question-card"><span class="step-index">06</span><div class="question-copy"><span class="question-label">Process improvement</span><strong>Is your investment process improving over time?</strong></div></div>
+      </div>
+    </section>
+
+    <section class="shell section" id="accountability">
       <div class="principle-panel">
         <div class="principle-copy">
           <span class="eyebrow">Built for accountability</span>
-          <h2>Analytics should improve the operation.</h2>
-          <p>This is not a decorative reporting layer. It is an evidence surface for identifying operational failures, testing changes, separating real outcomes from reconstructions, and deciding what deserves further study.</p>
+          <h2>Every investment decision should be explainable.</h2>
+          <p>Connect each decision to its point-in-time evidence across research, execution, risk and outcomes. Separate actual results from reconstructed analysis.</p>
+          <p class="accountability-note">Available decision-level analytics depend on the data provided by each connected source. Brokerage transaction data alone may not contain research signals, strategy versions, rejected opportunities or investment intent.</p>
         </div>
         <div class="principle-list">
-          <div class="principle-row"><span class="check">✓</span><div><strong>Version-aware</strong><span>Strategy, policy, configuration, and build identity travel with every recorded decision.</span></div></div>
-          <div class="principle-row"><span class="check">✓</span><div><strong>Source-aware</strong><span>Every selected opportunity remains attributable to its originating strategy, model, or rule.</span></div></div>
-          <div class="principle-row"><span class="check">✓</span><div><strong>Coverage-aware</strong><span>Missing telemetry is reported as missing—never silently treated as zero.</span></div></div>
-          <div class="principle-row"><span class="check">✓</span><div><strong>Outcome-aware</strong><span>Intent, terminal action, fill, risk path, exit, and post-exit behavior stay distinct.</span></div></div>
+          <div class="principle-row"><span class="check">✓</span><div><strong>01 — Version-aware</strong><span>Strategy, policy, configuration and build identity travel with every recorded decision.</span></div></div>
+          <div class="principle-row"><span class="check">✓</span><div><strong>02 — Source-aware</strong><span>Every selected opportunity remains attributable to its originating strategy, model or rule.</span></div></div>
+          <div class="principle-row"><span class="check">✓</span><div><strong>03 — Coverage-aware</strong><span>Missing data is explicitly identified and never silently treated as zero.</span></div></div>
+          <div class="principle-row"><span class="check">✓</span><div><strong>04 — Outcome-aware</strong><span>Intent, final action, execution, risk path, exit and post-exit behavior remain distinct.</span></div></div>
         </div>
       </div>
     </section>
 
-    <section class="shell closing">
+    <section class="shell section" id="insights">
+      <div class="insights-panel">
+        <div class="insights-head">
+          <div><span class="eyebrow">CLAE Insights</span><h2>Research grounded in real decisions.</h2><p>Evidence-driven research on performance, trading behavior, execution and risk.</p><span class="coming-soon">Insights publication coming soon</span></div>
+          <a class="button secondary" data-config-link="insights" href="mailto:raghav.rao@t3analytix.com?subject=CLAE%20Insights%20Updates">Explore CLAE Insights</a>
+        </div>
+        <div class="insights-categories">
+          <article class="insight-category"><span class="step-index">01</span><strong>Performance &amp; Attribution</strong><p>Understanding the sources of returns across strategies, exposure and market environments.</p></article>
+          <article class="insight-category"><span class="step-index">02</span><strong>Execution &amp; Trade Quality</strong><p>Investigating entry quality, exit efficiency, missed opportunities and recurring trading patterns.</p></article>
+          <article class="insight-category"><span class="step-index">03</span><strong>Risk &amp; Market Regimes</strong><p>Examining how changing market conditions and risk controls influence investment outcomes.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell closing" id="early-access">
       <div class="closing-inner">
         <span class="eyebrow">CLAE Analytics</span>
-        <h2>Every investment process should be inspectable.</h2>
-        <p>Explore a read-only analytics dashboard that connects research, decisions, execution, risk, telemetry, and outcomes—without replacing the underlying process.</p>
-        <a class="button" href="https://dashboard.clae.io/" target="_blank" rel="noopener noreferrer">Open dashboard <span aria-hidden="true">↗</span></a>
+        <h2>Bring greater clarity to every investment decision.</h2>
+        <p>Understand performance, diagnose decisions and continuously improve your investment process.</p>
+        <div class="cta-actions"><a class="button" href="mailto:raghav.rao@t3analytix.com?subject=CLAE%20Analytics%20Early%20Access">Request early access</a><a class="button secondary" href="https://dashboard.clae.io/" target="_blank" rel="noopener noreferrer">Explore dashboard <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" id="footer">
     <div class="shell footer-inner">
       <div><strong>CLAE Analytics</strong>© 2026 CLAE — T3 Analytix LLC</div>
-      <div class="footer-disclaimer">CLAE Analytics is an informational analytics and observability product for investment and trading workflows. It does not provide personalized investment advice and is not an investment adviser, broker-dealer, investment product, solicitation, or offer to buy or sell securities.</div>
+      <div class="footer-disclaimer">CLAE Analytics is an informational analytics platform for investment and trading workflows. It does not provide personalized investment advice and is not an investment adviser, broker-dealer, investment product, solicitation, or offer to buy or sell securities.</div>
     </div>
   </footer>
 
   <script>
+    const SITE_CONFIG = Object.freeze({
+      insightsUrl: ''
+    });
+
+    const insightsLink = document.querySelector('[data-config-link="insights"]');
+    if (SITE_CONFIG.insightsUrl) {
+      insightsLink.href = SITE_CONFIG.insightsUrl;
+      insightsLink.target = '_blank';
+      insightsLink.rel = 'noopener noreferrer';
+    }
+
     const themeToggle = document.querySelector('.theme-toggle');
     const chart = document.getElementById('analytics-chart');
 
